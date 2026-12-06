@@ -55,3 +55,10 @@ and `*TG*.TestExpLog` occasionally fail the 1e-4 tolerance (~1 in 3 runs); doubl
 docker build --progress=plain -t osrr/aau-cns__lie-plusplus:demo .
 docker run --rm --name osrr_lieplusplus osrr/aau-cns__lie-plusplus:demo   # -e DEMO_TEST_REPEATS=N
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/aau-cns__lie-plusplus:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/aau-cns__lie-plusplus:demo osrr/aau-cns__lie-plusplus:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
