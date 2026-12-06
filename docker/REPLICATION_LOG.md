@@ -4,23 +4,23 @@ year: 2025
 repo: aau-cns__Lie-plusplus
 url: https://github.com/aau-cns/Lie-plusplus
 commit: ec459c3
-paper: Equivariant IMU Preintegration With Biases: A Galilean Group Approach
+paper: "Equivariant IMU Preintegration With Biases: A Galilean Group Approach"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo/run_demo.bash, docker/demo/gal3_preintegration_demo.cpp
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: builds the upstream gtest suite (as CI) and runs it 20x; then an own Gal(3) IMU preintegration demo on a synthetic biased IMU sequence checked against analytic ground truth / RK4 and compared with conventional preintegration
 run_command: docker build --progress=plain -t osrr/aau-cns__lie-plusplus:demo . && docker run --rm --name osrr_lieplusplus osrr/aau-cns__lie-plusplus:demo
 result: success
-result_detail: gtest 116 tests: double-precision and all Gal3 tests always pass, float SO3/SOT3 constructor (and rarely TG ExpLog) tests flaky at 1e-4 tol (13-14 failed instances in 20 runs); gated 112 tests 20/20 runs passed; Gal3 preintegration exact for piecewise-constant inputs (3e-12 m vs RK4), 2nd-order convergence on smooth GT (pos err 6.0e-4 m @200 Hz over 5 s vs 0.118 m conventional), first-order bias update cuts pos error 1.1 m -> 0.03 m
+result_detail: "gtest 116 tests: double-precision and all Gal3 tests always pass, float SO3/SOT3 constructor (and rarely TG ExpLog) tests flaky at 1e-4 tol (13-14 failed instances in 20 runs); gated 112 tests 20/20 runs passed; Gal3 preintegration exact for piecewise-constant inputs (3e-12 m vs RK4), 2nd-order convergence on smooth GT (pos err 6.0e-4 m @200 Hz over 5 s vs 0.118 m conventional), first-order bias update cuts pos error 1.1 m -> 0.03 m"
 fixes: none upstream; preintegration demo written for the replication (paper's preintegration code not in repo); flaky float tests excluded from the PASS gate but reported
 image_size: 528 MB
 build_minutes: 3
 work_minutes: 30
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
