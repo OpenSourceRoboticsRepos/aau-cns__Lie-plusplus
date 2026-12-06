@@ -110,7 +110,8 @@ runs (incl. 1 x `SE23TGGroupsTest/0.TestExpLog`), gated suite 20/20.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2025/repos/aau-cns__Lie-plusplus
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/aau-cns__Lie-plusplus.git
+cd aau-cns__Lie-plusplus
 docker build --progress=plain -t osrr/aau-cns__lie-plusplus:demo .
 docker run --rm --name osrr_lieplusplus osrr/aau-cns__lie-plusplus:demo
 # option: -e DEMO_TEST_REPEATS=50
